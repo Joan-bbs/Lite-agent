@@ -82,13 +82,13 @@ func SetFallbackServers(raw string) {
 
 // A UDP dial alone cannot detect a DNS timeout. Advance on failed reads too.
 type trackedDNSConn struct {
-	net.Conn
+	*net.UDPConn
 	index uint32
 	next *atomic.Uint32
 }
 
 func (c *trackedDNSConn) Read(b []byte) (int, error) {
-	n, err := c.Conn.Read(b)
+	n, err := c.UDPConn.Read(b)
 	if err != nil {
 		c.next.CompareAndSwap(c.index, c.index+1)
 	} else {
@@ -111,7 +111,11 @@ func GetCustomResolver() *net.Resolver {
 				i := next.Load()
 				conn, err := d.DialContext(ctx, network, servers[i%uint32(len(servers))])
 				if err == nil {
-					return &trackedDNSConn{conn, i, &next}, nil
+					// Keep net.PacketConn visible so Go uses UDP DNS framing.
+					if udp, ok := conn.(*net.UDPConn); ok {
+						return &trackedDNSConn{udp, i, &next}, nil
+					}
+					return conn, nil
 				}
 				next.CompareAndSwap(i, i+1)
 			}

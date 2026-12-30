@@ -64,6 +64,9 @@ jobs:
           test "$(go env GOVERSION)" = "go1.26.10"
           echo "GOTOOLCHAIN=local" >> "$GITHUB_ENV"
 
+      - name: Verify address privacy and custom UDP DNS
+        if: matrix.goos == 'linux' && matrix.goarch == 'amd64'
+        run: go test ./monitoring/unit ./dnsresolver -run 'TestPanelAddress'
       - name: Build binary
         env:
           GOOS: ${{ matrix.goos }}
@@ -97,7 +100,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           if [ "$RELEASE_VERSION" = 2.4.0.1 ]; then
-            curl --retry 25 --retry-delay 15 --retry-all-errors -fsSL https://github.com/Joan-bbs/Lite/releases/download/2.4.1/lite-update.json -o "$RUNNER_TEMP/panel.json"
+            curl --retry 55 --retry-delay 15 --retry-all-errors -fsSL https://github.com/Joan-bbs/Lite/releases/download/2.4.1/lite-update.json -o "$RUNNER_TEMP/panel.json"
             jq -e '.version=="2.4.1"' "$RUNNER_TEMP/panel.json"
           fi
           sha256sum Lite-agent-* > SHA256SUMS
