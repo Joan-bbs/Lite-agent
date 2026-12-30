@@ -13,14 +13,14 @@ import (
 	"time"
 
 	"github.com/gorilla/websocket"
-	pkg_flags "github.com/nuomiiiii/lite-agent/cmd/flags"
-	"github.com/nuomiiiii/lite-agent/dnsresolver"
-	"github.com/nuomiiiii/lite-agent/monitoring"
-	v2 "github.com/nuomiiiii/lite-agent/protocol/v2"
-	"github.com/nuomiiiii/lite-agent/runtimeconfig"
-	"github.com/nuomiiiii/lite-agent/terminal"
-	"github.com/nuomiiiii/lite-agent/utils"
-	"github.com/nuomiiiii/lite-agent/ws"
+	pkg_flags "github.com/Joan-bbs/lite-agent/cmd/flags"
+	"github.com/Joan-bbs/lite-agent/dnsresolver"
+	"github.com/Joan-bbs/lite-agent/monitoring"
+	v2 "github.com/Joan-bbs/lite-agent/protocol/v2"
+	"github.com/Joan-bbs/lite-agent/runtimeconfig"
+	"github.com/Joan-bbs/lite-agent/terminal"
+	"github.com/Joan-bbs/lite-agent/utils"
+	"github.com/Joan-bbs/lite-agent/ws"
 )
 
 var (

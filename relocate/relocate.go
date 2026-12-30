@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/nuomiiiii/lite-agent/remotecontrol"
+	"github.com/Joan-bbs/lite-agent/remotecontrol"
 )
 
 type spec struct {

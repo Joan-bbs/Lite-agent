@@ -11,9 +11,9 @@ import (
 	"sync"
 	"time"
 
-	pkg_flags "github.com/nuomiiiii/lite-agent/cmd/flags"
-	v2 "github.com/nuomiiiii/lite-agent/protocol/v2"
-	"github.com/nuomiiiii/lite-agent/terminal"
+	pkg_flags "github.com/Joan-bbs/lite-agent/cmd/flags"
+	v2 "github.com/Joan-bbs/lite-agent/protocol/v2"
+	"github.com/Joan-bbs/lite-agent/terminal"
 )
 
 const mcpOutputLimit = 16 << 20

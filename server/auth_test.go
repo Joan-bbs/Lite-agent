@@ -10,7 +10,7 @@ import (
 	"time"
 
 	"github.com/gorilla/websocket"
-	v2 "github.com/nuomiiiii/lite-agent/protocol/v2"
+	v2 "github.com/Joan-bbs/lite-agent/protocol/v2"
 )
 
 func configureAccessTest(t *testing.T, endpoint, clientID, clientSecret string) {

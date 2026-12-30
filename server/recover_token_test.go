@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/nuomiiiii/lite-agent/tasklog"
+	"github.com/Joan-bbs/lite-agent/tasklog"
 )
 
 func TestSetTaskLogDoesNotStartRecoveryBeforeToken(t *testing.T) {

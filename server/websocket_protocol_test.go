@@ -7,7 +7,7 @@ import (
 	"reflect"
 	"testing"
 
-	pkg_flags "github.com/nuomiiiii/lite-agent/cmd/flags"
+	pkg_flags "github.com/Joan-bbs/lite-agent/cmd/flags"
 )
 
 func TestV2PullCapabilitiesIncludeRemoteNotTerminal(t *testing.T) {

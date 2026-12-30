@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/nuomiiiii/lite-agent/runtimeconfig"
+	"github.com/Joan-bbs/lite-agent/runtimeconfig"
 )
 
 func TestConnectionsCount(t *testing.T) {

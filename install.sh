@@ -69,7 +69,7 @@ target_dir="/opt/lite-agent"
 github_proxy=""
 install_version="" # New parameter for specifying version
 legacy_service_name="komari-agent"
-github_repo="nuomiiiii/Lite-agent"
+github_repo="Joan-bbs/Lite-agent"
 custom_layout=false
 
  
@@ -694,7 +694,7 @@ for candidate in \
         log_step "Downloading $name directly..."
     fi
     log_info "URL: ${CYAN}$download_url${NC}"
-    if curl --fail --show-error -L -A "Lite-agent-install (+https://github.com/nuomiiiii/Lite-agent)" -o "$download_path_tmp" "$download_url"; then
+    if curl --fail --show-error -L -A "Lite-agent-install (+https://github.com/Joan-bbs/Lite-agent)" -o "$download_path_tmp" "$download_url"; then
         download_ok=true
         break
     fi

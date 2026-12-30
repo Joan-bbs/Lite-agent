@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"log"
 
-	unit "github.com/nuomiiiii/lite-agent/monitoring/unit"
-	"github.com/nuomiiiii/lite-agent/runtimeconfig"
+	unit "github.com/Joan-bbs/lite-agent/monitoring/unit"
+	"github.com/Joan-bbs/lite-agent/runtimeconfig"
 )
 
 type report struct {

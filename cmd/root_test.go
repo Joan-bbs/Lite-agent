@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	pkg_flags "github.com/nuomiiiii/lite-agent/cmd/flags"
-	"github.com/nuomiiiii/lite-agent/remotecontrol"
+	pkg_flags "github.com/Joan-bbs/lite-agent/cmd/flags"
+	"github.com/Joan-bbs/lite-agent/remotecontrol"
 	"github.com/spf13/cobra"
 )
 

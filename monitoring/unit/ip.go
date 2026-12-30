@@ -9,7 +9,7 @@ import (
 	"regexp"
 	"time"
 
-	"github.com/nuomiiiii/lite-agent/dnsresolver"
+	"github.com/Joan-bbs/lite-agent/dnsresolver"
 )
 
 var (

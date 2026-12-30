@@ -10,8 +10,8 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/nuomiiiii/lite-agent/dnsresolver"
-	"github.com/nuomiiiii/lite-agent/protocol/transport"
+	"github.com/Joan-bbs/lite-agent/dnsresolver"
+	"github.com/Joan-bbs/lite-agent/protocol/transport"
 )
 
 var httpJSONRPCGzipBlocked atomic.Bool

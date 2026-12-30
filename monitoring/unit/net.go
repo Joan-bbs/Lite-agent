@@ -10,9 +10,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/nuomiiiii/lite-agent/monitoring/netstatic"
-	"github.com/nuomiiiii/lite-agent/runtimeconfig"
-	"github.com/nuomiiiii/lite-agent/utils"
+	"github.com/Joan-bbs/lite-agent/monitoring/netstatic"
+	"github.com/Joan-bbs/lite-agent/runtimeconfig"
+	"github.com/Joan-bbs/lite-agent/utils"
 	"github.com/shirou/gopsutil/v4/net"
 )
 

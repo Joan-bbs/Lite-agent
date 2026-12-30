@@ -3,8 +3,8 @@ package server
 import (
 	"testing"
 
-	v2 "github.com/nuomiiiii/lite-agent/protocol/v2"
-	"github.com/nuomiiiii/lite-agent/runtimeconfig"
+	v2 "github.com/Joan-bbs/lite-agent/protocol/v2"
+	"github.com/Joan-bbs/lite-agent/runtimeconfig"
 )
 
 func TestProcessBasicInfoResponseAppliesDisabledConfig(t *testing.T) {

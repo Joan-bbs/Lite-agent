@@ -9,8 +9,8 @@ import (
 	"strconv"
 	"strings"
 
-	pkg_flags "github.com/nuomiiiii/lite-agent/cmd/flags"
-	"github.com/nuomiiiii/lite-agent/runtimeconfig"
+	pkg_flags "github.com/Joan-bbs/lite-agent/cmd/flags"
+	"github.com/Joan-bbs/lite-agent/runtimeconfig"
 	"github.com/shirou/gopsutil/v4/mem"
 )
 

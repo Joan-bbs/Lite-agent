@@ -5,7 +5,7 @@ import (
 	"errors"
 	"fmt"
 
-	v2 "github.com/nuomiiiii/lite-agent/protocol/v2"
+	v2 "github.com/Joan-bbs/lite-agent/protocol/v2"
 )
 
 type httpStatusError struct {

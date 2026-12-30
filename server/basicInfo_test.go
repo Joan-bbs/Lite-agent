@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	pkg_flags "github.com/nuomiiiii/lite-agent/cmd/flags"
+	pkg_flags "github.com/Joan-bbs/lite-agent/cmd/flags"
 )
 
 func TestAddressesChangedDetectsFamilyAppearingOrLeaving(t *testing.T) {

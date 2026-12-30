@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/nuomiiiii/lite-agent/runtimeconfig"
+	"github.com/Joan-bbs/lite-agent/runtimeconfig"
 	"github.com/shirou/gopsutil/v4/disk"
 )
 

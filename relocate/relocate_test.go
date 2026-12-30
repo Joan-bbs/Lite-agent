@@ -8,7 +8,7 @@ import (
 	"testing"
 	"unicode/utf16"
 
-	"github.com/nuomiiiii/lite-agent/remotecontrol"
+	"github.com/Joan-bbs/lite-agent/remotecontrol"
 )
 
 type fakeController struct {

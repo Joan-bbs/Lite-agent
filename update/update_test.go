@@ -8,14 +8,14 @@ import (
 	"testing"
 	"time"
 
-	"github.com/nuomiiiii/lite-agent/cmd/flags"
-	"github.com/nuomiiiii/lite-agent/remotecontrol"
+	"github.com/Joan-bbs/lite-agent/cmd/flags"
+	"github.com/Joan-bbs/lite-agent/remotecontrol"
 	"github.com/rhysd/go-github-selfupdate/selfupdate"
 )
 
 func TestDefaultUpdateRepo(t *testing.T) {
-	if Repo != "nuomiiiii/Lite-agent" {
-		t.Fatalf("Repo = %q, want %q", Repo, "nuomiiiii/Lite-agent")
+	if Repo != "Joan-bbs/Lite-agent" {
+		t.Fatalf("Repo = %q, want %q", Repo, "Joan-bbs/Lite-agent")
 	}
 }
 

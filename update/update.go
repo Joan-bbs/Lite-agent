@@ -15,15 +15,15 @@ import (
 	"time"
 
 	"github.com/blang/semver"
-	"github.com/nuomiiiii/lite-agent/cmd/flags"
-	"github.com/nuomiiiii/lite-agent/dnsresolver"
-	"github.com/nuomiiiii/lite-agent/remotecontrol"
+	"github.com/Joan-bbs/lite-agent/cmd/flags"
+	"github.com/Joan-bbs/lite-agent/dnsresolver"
+	"github.com/Joan-bbs/lite-agent/remotecontrol"
 	"github.com/rhysd/go-github-selfupdate/selfupdate"
 )
 
 var (
 	CurrentVersion string = "2.4.0.0"
-	Repo           string = "nuomiiiii/Lite-agent"
+	Repo           string = "Joan-bbs/Lite-agent"
 )
 
 const (

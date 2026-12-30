@@ -8,7 +8,7 @@ import (
 	"time"
 
 	"github.com/gorilla/websocket"
-	"github.com/nuomiiiii/lite-agent/ws"
+	"github.com/Joan-bbs/lite-agent/ws"
 )
 
 func TestEmptyHandshakeIsNotTreatedAsHealthy(t *testing.T) {

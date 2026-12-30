@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	v2 "github.com/nuomiiiii/lite-agent/protocol/v2"
-	"github.com/nuomiiiii/lite-agent/tasklog"
+	v2 "github.com/Joan-bbs/lite-agent/protocol/v2"
+	"github.com/Joan-bbs/lite-agent/tasklog"
 )
 
 func TestProcessV2ExecBeginFailureDoesNotRunOrAck(t *testing.T) {

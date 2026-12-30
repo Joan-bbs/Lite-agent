@@ -15,7 +15,7 @@ Lite 的跨平台节点监控 Agent。本仓库版本在基础监控之外，支
 也可以直接调用安装脚本：
 
 ```bash
-bash <(curl -sL https://raw.githubusercontent.com/nuomiiiii/Lite-agent/main/install.sh) \
+bash <(curl -sL https://raw.githubusercontent.com/Joan-bbs/Lite-agent/main/install.sh) \
   --endpoint "https://example.com" \
   --token "your-token" \
   --enable-remote-control=false
@@ -30,20 +30,20 @@ bash <(curl -sL https://raw.githubusercontent.com/nuomiiiii/Lite-agent/main/inst
 主控地址没变：
 
 ```bash
-curl -sL https://raw.githubusercontent.com/nuomiiiii/Lite-agent/main/migrate.sh | sudo bash
+curl -sL https://raw.githubusercontent.com/Joan-bbs/Lite-agent/main/migrate.sh | sudo bash
 ```
 
 主控换了新地址：
 
 ```bash
-curl -sL https://raw.githubusercontent.com/nuomiiiii/Lite-agent/main/migrate.sh | sudo bash -s -- \
+curl -sL https://raw.githubusercontent.com/Joan-bbs/Lite-agent/main/migrate.sh | sudo bash -s -- \
   --endpoint "https://lite.example.com"
 ```
 
 Windows：
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "iwr https://raw.githubusercontent.com/nuomiiiii/Lite-agent/main/migrate.ps1 -UseBasicParsing -OutFile 'migrate.ps1'; & .\migrate.ps1"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "iwr https://raw.githubusercontent.com/Joan-bbs/Lite-agent/main/migrate.ps1 -UseBasicParsing -OutFile 'migrate.ps1'; & .\migrate.ps1"
 ```
 
 新地址同样追加 `--endpoint "https://lite.example.com"`。GitHub 访问困难时可加 `--install-ghproxy`。不要给迁移脚本传 `--token`，也不要改安装目录或服务名，否则不会按原节点接手，也不会卸掉上游 Agent。
@@ -53,20 +53,20 @@ Docker 请用原来的 `-e` `-t` 重建 Lite-agent 容器，不要在容器里�
 ### Docker
 
 ```bash
-docker pull ghcr.io/nuomiiiii/lite-agent:latest
+docker pull ghcr.io/joan-bbs/lite-agent:latest
 ```
 
 也可以拉取固定版本：
 
 ```bash
-docker pull ghcr.io/nuomiiiii/lite-agent:2.4.0.0
+docker pull ghcr.io/joan-bbs/lite-agent:2.4.0.0
 ```
 
 容器的启动参数、宿主机目录挂载和节点 Token 请以 Lite 后台生成的部署命令为准。Docker 部署不会在容器内替换 Agent 二进制；升级时需拉取新镜像并重建容器。
 
 ### 二进制运行
 
-从 [Releases](https://github.com/nuomiiiii/Lite-agent/releases) 下载与系统和架构匹配的文件，赋予执行权限后启动：
+从 [Releases](https://github.com/Joan-bbs/Lite-agent/releases) 下载与系统和架构匹配的文件，赋予执行权限后启动：
 
 ```bash
 chmod +x ./Lite-agent-linux-amd64
@@ -197,7 +197,7 @@ Agent 会向 Lite 回报当前实际生效的配置。保存配置后，状态�
 
 ## 自动更新
 
-本仓库构建的 Agent 默认从 `nuomiiiii/Lite-agent` 的 GitHub Releases 检查稳定版本，并只下载与当前系统和架构匹配的 `Lite-agent-*` 文件。已安装的 Lite-agent 不会再去 komari-agent 仓查找更新。
+本仓库构建的 Agent 默认从 `Joan-bbs/Lite-agent` 的 GitHub Releases 检查稳定版本，并只下载与当前系统和架构匹配的 `Lite-agent-*` 文件。已安装的 Lite-agent 不会再去 komari-agent 仓查找更新。
 
 以下任一方式可禁用自动更新：
 
@@ -232,7 +232,7 @@ Client ID 与 Client Secret 必须成对配置，可以选择命令行参数、�
 | `2.2.0.0` | 新增七项在线热更新配置、当前配置同步及明确的七项禁止下发边界。 |
 | `2.2.0.1` | 修复禁用自动更新失效问题，新增配置应用结果回执与最新版本优先合并。 |
 | `2.2.0.2` | 修复 WebSocket 断开后进程仍在、面板显示离线的问题；写超时后立即重连，在线状态不再依赖采集间隔或探测任务。 |
-| `2.3.0.0` | 独立仓 `nuomiiiii/Lite-agent` 发版；自动更新只认本仓 `Lite-agent-*` 产物。默认节点会迁到 Lite 安装目录，进程名为 `Lite-agent`。WebSocket 增加读超时与心跳保活，握手后检查连接是否还活着，断开后短延迟重连；假死连接大约 1 分钟内会重连。 |
+| `2.3.0.0` | 独立仓 `Joan-bbs/Lite-agent` 发版；自动更新只认本仓 `Lite-agent-*` 产物。默认节点会迁到 Lite 安装目录，进程名为 `Lite-agent`。WebSocket 增加读超时与心跳保活，握手后检查连接是否还活着，断开后短延迟重连；假死连接大约 1 分钟内会重连。 |
 | `2.3.0.1` | 回程探测会附带是否到达目标。目标是域名时，面板也能判断探测是否走到解析后的 IP。 |
 | `2.3.0.2` | 回程探测只认本次探测的 ICMP 回包，避免把无关或上一跳晚到的包当成路径跳点。 |
 | `2.3.1.0` | 远程控制改为正向开关。已装节点没写过禁止远程的，升级后仍开启；旧的 `disable_web_ssh` 会迁到新配置。新装由 Lite 一键命令明确写入开启或关闭。从默认 komari-agent 路径升级时，仍会带走节点身份、流量统计和配置文件。文件管理增加队列、并发上限和列表分页。远程命令会记下执行状态；同一条命令不会因重试再跑一遍，进程中断后会补报执行状态未知。Windows 命令输出会尽量转成可读文本。是否允许远程由站点开关和节点本地开关共同决定。Lite 需升级至 Lite 2.3.1 或更高版本。 |
@@ -246,12 +246,12 @@ Client ID 与 Client Secret 必须成对配置，可以选择命令行参数、�
 | `2.3.3.6` | 修复Linux/Windows客户端在远程终端时，部分情况下命令无法tab补全的bug |
 | `2.3.3.7` | Windows 开启远程控制后不再弹出桌面提示；修复 Windows 安装脚本误报服务未运行和误提 komari-agent |
 | `2.3.6.0` | 远程文件上传和下载更快；管理后台一起更新后走二进制并并行上传，只升级 Agent 时原方式仍可用 |
-| `2.3.6.1` | btrfs 容器（如 LXC/LXD）设置了磁盘配额时，面板上的磁盘总量和已用量改为容器自己的配额，不再显示整个存储池。没有设置配额、不是 btrfs，或配额读不到时，磁盘显示与以前相同。感谢 IShinji 的 [PR #2](https://github.com/nuomiiiii/Lite-agent/pull/2)。 |
+| `2.3.6.1` | btrfs 容器（如 LXC/LXD）设置了磁盘配额时，面板上的磁盘总量和已用量改为容器自己的配额，不再显示整个存储池。没有设置配额、不是 btrfs，或配额读不到时，磁盘显示与以前相同。感谢 IShinji 的 [PR #2](https://github.com/Joan-bbs/Lite-agent/pull/2)。 |
 | `2.3.6.2` | ICMP、TCP、HTTP 探测延迟保留毫秒小数。Lite 2.3.7 同版本第二次更新开始用 value_ms 保存到 0.01 ms；旧 Lite 使用兼容整数 value，探测结果仍可正常接收。极小延迟按保存精度可能显示为 0.00 ms。失败时仍记为失败。 |
-| `2.3.6.3` | LXC/LXD 容器的运行时间改为容器自己的开机时长，不再显示宿主机的开机时长。读不到容器自己的时长时，仍按原来的方式显示。感谢 IShinji 的 [PR #3](https://github.com/nuomiiiii/Lite-agent/pull/3)。 |
+| `2.3.6.3` | LXC/LXD 容器的运行时间改为容器自己的开机时长，不再显示宿主机的开机时长。读不到容器自己的时长时，仍按原来的方式显示。感谢 IShinji 的 [PR #3](https://github.com/Joan-bbs/Lite-agent/pull/3)。 |
 | `2.3.6.4` | HTTP 探测改为带上常见浏览器请求头。原先部分站点会拒绝默认请求并返回 403，延迟被记成失败。未返回成功状态时，探测结果仍记为失败。 |
 | `2.3.10.0` | 修复 CVE-2026-111943。当前 Agent 不受该问题影响，此次一并跟进。 |
 | `2.3.10.1` | 修复远程终端执行输出很多、耗时较长的命令后，过几分钟无法输入的 bug。请配套 Lite 2.3.10 同版本第一次更新。 |
 | `2.4.0.0` | 修复大于 512MiB 的机器仍被加上过紧内存上限、空载被 GC 打高的 bug。ping / 路由探测在连接闪断后仍会把结果传回面板。纯 IPv4 机器不再反复探测 IPv6 公网地址。 |
 
-完整发布记录和升级说明请查看 [GitHub Releases](https://github.com/nuomiiiii/Lite-agent/releases)。
+完整发布记录和升级说明请查看 [GitHub Releases](https://github.com/Joan-bbs/Lite-agent/releases)。

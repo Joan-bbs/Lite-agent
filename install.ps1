@@ -42,7 +42,7 @@ $ServiceName = "lite-agent"
 $GitHubProxy = ""
 $AgentArgs = @()
 $InstallVersion = ""
-$GitHubRepo = "nuomiiiii/Lite-agent"
+$GitHubRepo = "Joan-bbs/Lite-agent"
 $LegacyServiceName = "komari-agent"
 $CustomLayout = $false
 
@@ -450,7 +450,7 @@ foreach ($candidate in @(
     New-Item -ItemType Directory -Path $InstallDir -Force | Out-Null
     Log-Info "URL: $DownloadUrl"
     try {
-        Invoke-WebRequest -Uri $DownloadUrl -OutFile $AgentPath -UseBasicParsing -UserAgent "Lite-agent-install (+https://github.com/nuomiiiii/Lite-agent)"
+        Invoke-WebRequest -Uri $DownloadUrl -OutFile $AgentPath -UseBasicParsing -UserAgent "Lite-agent-install (+https://github.com/Joan-bbs/Lite-agent)"
         $downloaded = $true
         break
     }
