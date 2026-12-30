@@ -110,6 +110,7 @@ var RootCmd = &cobra.Command{
 		// 设置 DNS 解析行为
 		if flags.CustomDNS != "" {
 			dnsresolver.SetCustomDNSServer(flags.CustomDNS)
+			dnsresolver.SetFallbackServers(flags.FallbackDNS)
 			log.Printf("Using custom DNS server: %s", flags.CustomDNS)
 		} else {
 			// 未设置则使用系统默认 DNS（不使用内置列表）
@@ -388,6 +389,7 @@ func init() {
 	RootCmd.PersistentFlags().StringVar(&flags.CFAccessClientSecret, "cf-access-client-secret", "", "Cloudflare Access service-token Client Secret")
 	RootCmd.PersistentFlags().BoolVar(&flags.MemoryIncludeCache, "memory-include-cache", false, "Include cache/buffer in memory usage")
 	RootCmd.PersistentFlags().BoolVar(&flags.MemoryReportRawUsed, "memory-exclude-bcf", false, "Use \"raminfo.Used = v.Total - v.Free - v.Buffers - v.Cached\" calculation for memory usage")
+	RootCmd.PersistentFlags().StringVar(&flags.FallbackDNS, "fallback-dns", "", "Optional comma-separated alternatives for --custom-dns. Empty disables fallback.")
 	RootCmd.PersistentFlags().StringVar(&flags.CustomDNS, "custom-dns", "", "Custom DNS server to use (e.g. 8.8.8.8, 114.114.114.114). By default, the program uses the system DNS resolver.")
 	RootCmd.PersistentFlags().BoolVar(&flags.EnableGPU, "gpu", false, "Enable detailed GPU monitoring (usage, memory, multi-GPU support)")
 	RootCmd.PersistentFlags().BoolVar(&flags.ShowWarning, "show-warning", false, "Deprecated; ignored")

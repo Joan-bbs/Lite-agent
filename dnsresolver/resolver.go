@@ -4,7 +4,7 @@ import (
 	"context"
 	"crypto/tls"
 	"fmt"
-	"log"
+	"sync/atomic"
 	"net"
 	"net/http"
 	"strings"
@@ -16,19 +16,7 @@ import (
 
 var flags = pkg_flags.GlobalConfig
 var (
-	DNSServers = []string{
-		"[2606:4700:4700::1111]:53", // Cloudflare IPv6
-		"[2606:4700:4700::1001]:53", // Cloudflare IPv6 备用
-		"[2001:4860:4860::8888]:53", // Google IPv6
-		"[2001:4860:4860::8844]:53", // Google IPv6 备用
-
-		"114.114.114.114:53", // 114DNS，中国大陆
-		"1.1.1.1:53",         // Cloudflare IPv4
-		"8.8.8.8:53",         // Google IPv4
-		"8.8.4.4:53",         // Google IPv4 备用
-		"223.5.5.5:53",       // 阿里DNS，中国大陆
-		"119.29.29.29:53",    // DNSPod，中国大陆
-	}
+	DNSServers []string
 
 	// CustomDNSServer 自定义DNS服务器，可以通过命令行参数设置
 	CustomDNSServer string
@@ -82,39 +70,51 @@ func getCurrentDNSServer() string {
 	return ""
 }
 
-// GetCustomResolver 返回一个解析器：
-// - 若设置了自定义 DNS：使用该服务器（并在失败时尝试内置列表作为兜底）。
-// - 若未设置自定义 DNS：返回系统默认解析器（不使用内置列表）。
+// SetFallbackServers runs at startup before creating resolvers.
+func SetFallbackServers(raw string) {
+	DNSServers = nil
+	for _, s := range strings.Split(raw, ",") {
+		if s = strings.TrimSpace(s); s != "" {
+			DNSServers = append(DNSServers, normalizeDNSServer(s))
+		}
+	}
+}
+
+// A UDP dial alone cannot detect a DNS timeout. Advance on failed reads too.
+type trackedDNSConn struct {
+	net.Conn
+	index uint32
+	next *atomic.Uint32
+}
+
+func (c *trackedDNSConn) Read(b []byte) (int, error) {
+	n, err := c.Conn.Read(b)
+	if err != nil {
+		c.next.CompareAndSwap(c.index, c.index+1)
+	} else {
+		c.next.Store(0)
+	}
+	return n, err
+}
+
 func GetCustomResolver() *net.Resolver {
-	// 未设置自定义 DNS，直接使用系统默认解析器
 	if getCurrentDNSServer() == "" {
 		return net.DefaultResolver
 	}
-
-	// 设置了自定义 DNS，则构造使用自定义 DNS 的解析器
+	servers := append([]string{getCurrentDNSServer()}, DNSServers...)
+	var next atomic.Uint32
 	return &net.Resolver{
 		PreferGo: true,
 		Dial: func(ctx context.Context, network, address string) (net.Conn, error) {
 			d := net.Dialer{Timeout: 10 * time.Second}
-
-			// 优先使用自定义 DNS 服务器
-			dnsServer := getCurrentDNSServer()
-			if dnsServer != "" {
-				if conn, err := d.DialContext(ctx, "udp", dnsServer); err == nil {
-					return conn, nil
+			for range servers {
+				i := next.Load()
+				conn, err := d.DialContext(ctx, network, servers[i%uint32(len(servers))])
+				if err == nil {
+					return &trackedDNSConn{conn, i, &next}, nil
 				}
+				next.CompareAndSwap(i, i+1)
 			}
-			log.Printf("Custom DNS server %s is unreachable, trying fallback servers", dnsServer)
-			// 如果自定义DNS不可用，则尝试内置列表作为兜底
-			for _, server := range DNSServers {
-				if server == dnsServer {
-					continue
-				}
-				if conn, err := d.DialContext(ctx, "udp", server); err == nil {
-					return conn, nil
-				}
-			}
-
 			return nil, fmt.Errorf("no available DNS server")
 		},
 	}
