@@ -2,9 +2,15 @@
 
 Lite 的跨平台节点监控 Agent。本仓库版本在基础监控之外，支持安全远程终端、文件管理、远程命令、Cloudflare Access、在线配置下发与配置结果回执。
 
-当前稳定版本：`2.4.0.0`
+当前稳定版本：`2.4.0.1`
 
 使用 MCP 代理功能，Lite需升级至 2.3.3 或更高版本。
+
+## 网络设置
+
+先将主控升级到 2.4.1。Agent 只向当前主控的 `/api/public/client-ip` 请求出口 IP。请求不传节点令牌，不跟随重定向。主控域名仅支持一种地址时，可用 `--custom-ipv4` 或 `--custom-ipv6` 补充另一种地址。启用网卡读取且获取成功时优先使用网卡地址。
+
+默认使用系统 DNS。`--custom-dns` 指定首选 DNS，`--fallback-dns` 可选，逗号分隔。留空不启用额外备用服务器。
 
 ## 安装与升级
 
@@ -59,7 +65,7 @@ docker pull ghcr.io/joan-bbs/lite-agent:latest
 也可以拉取固定版本：
 
 ```bash
-docker pull ghcr.io/joan-bbs/lite-agent:2.4.0.0
+docker pull ghcr.io/joan-bbs/lite-agent:2.4.0.1
 ```
 
 容器的启动参数、宿主机目录挂载和节点 Token 请以 Lite 后台生成的部署命令为准。Docker 部署不会在容器内替换 Agent 二进制；升级时需拉取新镜像并重建容器。
@@ -156,6 +162,7 @@ export AGENT_TOKEN="your-token"
 | `auto_discovery_key` | `AGENT_AUTO_DISCOVERY_KEY` | `--auto-discovery` | 已下线。原先自动发现带上来的机器升级后仍能上报；若离线请重新安装 Agent。 |
 | `cf_access_client_id` | `AGENT_CF_ACCESS_CLIENT_ID` | `--cf-access-client-id` | Cloudflare Access Service Token Client ID |
 | `cf_access_client_secret` | `AGENT_CF_ACCESS_CLIENT_SECRET` | `--cf-access-client-secret` | Cloudflare Access Service Token Client Secret，必须与 Client ID 同时配置 |
+| `fallback_dns` | `AGENT_FALLBACK_DNS` | `--fallback-dns` | 自定义 DNS 备用列表，默认空 |
 | `custom_dns` | `AGENT_CUSTOM_DNS` | `--custom-dns` | 自定义 DNS 服务器 |
 | `protocol_version` | `AGENT_PROTOCOL_VERSION` | `--protocol-version` | 上报协议版本，仅支持 `2` |
 | `disable_compression` | `AGENT_DISABLE_COMPRESSION` | `--disable-compression` | 禁用 v2 传输压缩 |
