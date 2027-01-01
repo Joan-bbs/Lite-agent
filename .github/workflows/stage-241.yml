@@ -1,0 +1,57 @@
+name: Stage upstream 2.4.1
+on:
+  push:
+    branches: [sync/upstream-241]
+    paths: ['.github/workflows/stage-241.yml']
+permissions:
+  contents: write
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -eu
+          git fetch --no-tags https://github.com/nuomiiiii/Lite-agent.git 5ea143ff01a957c0aa31693c0e8a797ee7db46ce 2bda678db1fcae69c90bfd0c4baea5ea36a6f856
+          python3 - <<'PY'
+          from pathlib import Path
+          import subprocess as sp, re, tempfile
+          def git(*args):return sp.check_output(['git',*args])
+          def normalize(d):
+              if b'\0' in d:return d
+              d=re.sub(rb'https://nuomiiiii.github.io/lite-document/admin/notifications',b'https://github.com/Joan-bbs/Lite-document/blob/main/admin/notifications.md',d,flags=re.I)
+              d=re.sub(rb'https://nuomiiiii.github.io/lite-document/faq/notification-template.html',b'https://github.com/Joan-bbs/Lite-document/blob/main/faq/notification-template.md',d,flags=re.I)
+              return d.replace(b'ghcr.io/nuomiiiii/',b'ghcr.io/joan-bbs/').replace(b'nuomiiiii',b'Joan-bbs')
+          def merge(base,tip,prefix):
+              for line in git('diff','--no-renames','--name-status',base,tip).decode().splitlines():
+                  op,f=line.split('\t')
+                  if f.startswith('.github/') or f.lower()=='readme.md':continue
+                  p=Path(prefix+f)
+                  assert not p.is_symlink() and Path.cwd() in p.resolve().parents
+                  if op=='D':
+                      p.unlink(missing_ok=True)
+                      continue
+                  new=normalize(git('show',tip+':'+f))
+                  if op=='M' and p.exists():
+                      old=normalize(git('show',base+':'+f))
+                      ours=p.read_bytes()
+                      if old==new or new==ours:continue
+                      if old!=ours:
+                          with tempfile.TemporaryDirectory() as t:
+                              paths=[Path(t)/str(i) for i in range(3)]
+                              for path,data in zip(paths,[ours,old,new]):path.write_bytes(data)
+                              m=sp.run(['git','merge-file','--diff3','-p','-L','ours','-L','base','-L','upstream',*paths],stdout=sp.PIPE)
+                              assert 0<=m.returncode<=127
+                              if m.returncode:print('CONFLICT',p,m.returncode)
+                              new=m.stdout
+                  p.parent.mkdir(parents=True,exist_ok=True)
+                  p.write_bytes(new)
+          merge('5ea143ff01a957c0aa31693c0e8a797ee7db46ce','2bda678db1fcae69c90bfd0c4baea5ea36a6f856','')
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A -- . ':!.github'
+          git diff --cached --stat | tail -1
+          git commit -m 'Stage pinned upstream sources for review'
+          git push origin HEAD:refs/heads/sync/upstream-241
+          git grep -il nuomiiiii -- '*.go' '*.sh' '*.tsx' '*.ts' '*.json' || true
