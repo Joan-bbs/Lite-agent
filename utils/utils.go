@@ -48,17 +48,19 @@ func ParseResetClock(value string) (hour, minute, second int, err error) {
 	if len(parts) != 2 && len(parts) != 3 {
 		return 0, 0, 0, fmt.Errorf("invalid clock")
 	}
-	if _, err = fmt.Sscanf(parts[0], "%d", &hour); err != nil {
-		return 0, 0, 0, err
-	}
-	if _, err = fmt.Sscanf(parts[1], "%d", &minute); err != nil {
-		return 0, 0, 0, err
-	}
-	if len(parts) == 3 {
-		if _, err = fmt.Sscanf(parts[2], "%d", &second); err != nil {
-			return 0, 0, 0, err
+	var fields [3]int
+	for i, part := range parts {
+		if len(part) < 1 || len(part) > 2 {
+			return 0, 0, 0, fmt.Errorf("invalid clock field width")
+		}
+		for _, digit := range part {
+			if digit < '0' || digit > '9' {
+				return 0, 0, 0, fmt.Errorf("invalid clock digit")
+			}
+			fields[i] = fields[i]*10 + int(digit-'0')
 		}
 	}
+	hour, minute, second = fields[0], fields[1], fields[2]
 	if hour < 0 || hour > 23 || minute < 0 || minute > 59 || second < 0 || second > 59 {
 		return 0, 0, 0, fmt.Errorf("clock out of range")
 	}

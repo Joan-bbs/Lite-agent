@@ -21,3 +21,21 @@ func TestPanelAddressPrivacy(t *testing.T) {
 		t.Fatal(ip)
 	}
 }
+
+func TestPanelAddressSkipsIncompatibleIPLiteral(t *testing.T) {
+	for _, tc := range []struct {
+		endpoint string
+		ipv4     bool
+	}{
+		{"http://127.0.0.1:1", false},
+		{"ws://[::1]:1", true},
+	} {
+		client := ipv6HTTPClient
+		if tc.ipv4 {
+			client = ipv4HTTPClient
+		}
+		if ip, err := panelAddress(client, tc.endpoint, tc.ipv4); err != nil || ip != "" {
+			t.Errorf("unexpected lookup for %s: %q, %v", tc.endpoint, ip, err)
+		}
+	}
+}

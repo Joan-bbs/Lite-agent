@@ -28,7 +28,7 @@ import (
 )
 
 var (
-	CurrentVersion string = "2.4.1.0"
+	CurrentVersion string = "2.4.1.1"
 	Repo           string = "Joan-bbs/Lite-agent"
 )
 
