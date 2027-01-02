@@ -1505,6 +1505,7 @@ func TestMCPTransferUploadCompleteCancelInFlightConfirmsCompleted(t *testing.T) 
 }
 
 func TestMCPTransferUploadStageRestoreFailureDoesNotReportFail(t *testing.T) {
+	defer terminal.DisableBackupLinkForTest()()
 	const (
 		transferID = "tr_000000000000000000000016"
 		ticket     = "mca_stage_restore_fail"

@@ -242,6 +242,7 @@ func TestOpenMCPTransferDownloadFileAndVerifyUnchanged(t *testing.T) {
 }
 
 func TestStageUploadRestoreFailureReturnsUploadRollbackError(t *testing.T) {
+	defer DisableBackupLinkForTest()()
 	dir := t.TempDir()
 	target := filepath.Join(dir, "target.bin")
 	tmp := filepath.Join(dir, ".tmp-upload")

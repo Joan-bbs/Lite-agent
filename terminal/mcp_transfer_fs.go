@@ -18,6 +18,14 @@ import (
 const MaxMCPTransferFileSize = maxFileTransferSize
 
 var stageUploadRenameFn = os.Rename
+var stageBackupLink = os.Link
+
+// Simulate a filesystem without hard links for the two-rename rollback tests.
+func DisableBackupLinkForTest() func() {
+	old := stageBackupLink
+	stageBackupLink = func(string, string) error { return os.ErrPermission }
+	return func() { stageBackupLink = old }
+}
 
 // A pending rollback owns the destination until the server decision is settled.
 var stagedUploadTargets sync.Map
@@ -363,7 +371,7 @@ func StageMCPTransferUploadFile(tempPath, target string, overwrite bool) (staged
 	// on Windows or filesystems that reject hard links.
 	linkedBackup := false
 	if runtime.GOOS != "windows" {
-		if linkErr := os.Link(target, backupPath); linkErr == nil {
+		if linkErr := stageBackupLink(target, backupPath); linkErr == nil {
 			linkedBackup = true
 		}
 	}
