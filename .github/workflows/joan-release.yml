@@ -3,18 +3,18 @@ name: Build and publish Lite-agent
 on:
   push:
     branches: [main]
-    paths: ['.github/release/2.4.0.1']
+    paths: ['.github/release/2.4.1.0']
   workflow_dispatch:
     inputs:
       version:
-        description: New numeric version, e.g. 2.4.0.1
+        description: New numeric version, e.g. 2.4.1.0
         type: string
         required: true
 
 permissions:
   contents: read
 env:
-  RELEASE_VERSION: ${{ inputs.version || '2.4.0.1' }}
+  RELEASE_VERSION: ${{ inputs.version || '2.4.1.0' }}
   IMAGE_NAME: joan-bbs/lite-agent
   REGISTRY: ghcr.io
 jobs:
@@ -99,12 +99,12 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [ "$RELEASE_VERSION" = 2.4.0.1 ]; then
-            curl --retry 55 --retry-delay 15 --retry-all-errors -fsSL https://github.com/Joan-bbs/Lite/releases/download/2.4.1/lite-update.json -o "$RUNNER_TEMP/panel.json"
-            jq -e '.version=="2.4.1"' "$RUNNER_TEMP/panel.json"
+          if [ "$RELEASE_VERSION" = 2.4.1.0 ]; then
+            curl --retry 55 --retry-delay 15 --retry-all-errors -fsSL https://github.com/Joan-bbs/Lite/releases/download/2.4.2/lite-update.json -o "$RUNNER_TEMP/panel.json"
+            jq -e '.version=="2.4.2"' "$RUNNER_TEMP/panel.json"
           fi
           sha256sum Lite-agent-* > SHA256SUMS
-          gh release create "$RELEASE_VERSION" Lite-agent-* SHA256SUMS --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Lite-agent $RELEASE_VERSION" --notes "Use Lite 2.4.1 or newer for IP discovery. No public IP services or built-in DNS fallbacks. Joan-bbs/Lite-agent · $GITHUB_SHA"
+          gh release create "$RELEASE_VERSION" Lite-agent-* SHA256SUMS --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Lite-agent $RELEASE_VERSION" --notes "Upgrade to Joan-bbs Lite 2.4.2 first. Adds chunked transfers, dual-stack improvements, disk and cgroup metrics, and SHA-256 verification. Direct Komari migration removed. No public IP services or built-in DNS fallbacks. Joan-bbs/Lite-agent · $GITHUB_SHA"
   docker:
     needs: publish
     runs-on: ubuntu-latest
