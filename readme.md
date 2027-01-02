@@ -2,7 +2,7 @@
 
 Lite 的跨平台节点监控 Agent。本仓库版本在基础监控之外，支持安全远程终端、文件管理、远程命令、Cloudflare Access、在线配置下发与配置结果回执。
 
-当前稳定版本：`2.4.0.1`
+当前稳定版本：`2.4.1.0`
 
 使用 MCP 代理功能，Lite需升级至 2.3.3 或更高版本。
 
@@ -65,7 +65,7 @@ docker pull ghcr.io/joan-bbs/lite-agent:latest
 也可以拉取固定版本：
 
 ```bash
-docker pull ghcr.io/joan-bbs/lite-agent:2.4.0.1
+docker pull ghcr.io/joan-bbs/lite-agent:2.4.1.0
 ```
 
 容器的启动参数、宿主机目录挂载和节点 Token 请以 Lite 后台生成的部署命令为准。Docker 部署不会在容器内替换 Agent 二进制；升级时需拉取新镜像并重建容器。

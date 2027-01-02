@@ -28,13 +28,7 @@ import (
 )
 
 var (
-<<<<<<< ours
-	CurrentVersion string = "2.4.0.1"
-||||||| base
-	CurrentVersion string = "2.4.0.0"
-=======
 	CurrentVersion string = "2.4.1.0"
->>>>>>> upstream
 	Repo           string = "Joan-bbs/Lite-agent"
 )
 

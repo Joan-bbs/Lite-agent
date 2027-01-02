@@ -1,0 +1,22 @@
+name: Validate integrated sources 1
+on:
+  push:
+    branches: [sync/upstream-241]
+permissions:
+  contents: read
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.10'
+      - run: |
+          ! git grep -nE '^(<<<<<<< ours|>>>>>>> upstream|\|{7} base)' -- '*.go' '*.sh' '*.tsx' '*.json'
+          git grep -nEi 'nuomiiiii|joan-bbs.github.io|api.ipify.org|ip.sb/|icanhazip|ifconfig.me|8\.8\.8\.8:53|1\.1\.1\.1:53' -- '*.go' '*.sh' '*.ts' '*.tsx' '*.json' ':!*test*' | cut -c1-160 | head -50 || true
+          bash -n install.sh
+          go build ./...
+      - run: go test -timeout 4m ./...

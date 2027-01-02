@@ -4,7 +4,6 @@ import (
 	"context"
 	"crypto/tls"
 	"fmt"
-	"sync/atomic"
 	"net"
 	"net/http"
 	"net/netip"
@@ -109,7 +108,6 @@ func GetCustomResolver() *net.Resolver {
 		PreferGo: true,
 		Dial: func(ctx context.Context, network, address string) (net.Conn, error) {
 			d := net.Dialer{Timeout: 10 * time.Second}
-<<<<<<< ours
 			for range servers {
 				i := next.Load()
 				conn, err := d.DialContext(ctx, network, servers[i%uint32(len(servers))])
@@ -118,43 +116,6 @@ func GetCustomResolver() *net.Resolver {
 					if udp, ok := conn.(*net.UDPConn); ok {
 						return &trackedDNSConn{udp, i, &next}, nil
 					}
-||||||| base
-
-			// 优先使用自定义 DNS 服务器
-			dnsServer := getCurrentDNSServer()
-			if dnsServer != "" {
-				if conn, err := d.DialContext(ctx, "udp", dnsServer); err == nil {
-					return conn, nil
-				}
-			}
-			log.Printf("Custom DNS server %s is unreachable, trying fallback servers", dnsServer)
-			// 如果自定义DNS不可用，则尝试内置列表作为兜底
-			for _, server := range DNSServers {
-				if server == dnsServer {
-					continue
-				}
-				if conn, err := d.DialContext(ctx, "udp", server); err == nil {
-=======
-
-			dialNet := "udp"
-			if strings.HasPrefix(strings.ToLower(network), "tcp") {
-				dialNet = "tcp"
-			}
-			// 优先使用自定义 DNS 服务器
-			dnsServer := getCurrentDNSServer()
-			if dnsServer != "" {
-				if conn, err := d.DialContext(ctx, dialNet, dnsServer); err == nil {
-					return conn, nil
-				}
-			}
-			log.Printf("Custom DNS server %s is unreachable, trying fallback servers", dnsServer)
-			// 如果自定义DNS不可用，则尝试内置列表作为兜底
-			for _, server := range DNSServers {
-				if server == dnsServer {
-					continue
-				}
-				if conn, err := d.DialContext(ctx, dialNet, server); err == nil {
->>>>>>> upstream
 					return conn, nil
 				}
 				next.CompareAndSwap(i, i+1)
