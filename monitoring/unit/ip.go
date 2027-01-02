@@ -65,6 +65,10 @@ func panelAddress(client *http.Client, endpoint string, ipv4 bool) (string, erro
 	default:
 		return "", fmt.Errorf("unsupported panel scheme")
 	}
+	// A literal address cannot resolve to the other address family.
+	if host := net.ParseIP(u.Hostname()); host != nil && (host.To4() != nil) != ipv4 {
+		return "", nil
+	}
 	u.RawQuery, u.ForceQuery, u.Fragment, u.RawPath = "", false, "", ""
 	u.Path = strings.TrimRight(u.Path, "/") + "/api/public/client-ip"
 	resp, err := client.Get(u.String())

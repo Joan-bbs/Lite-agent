@@ -1,0 +1,26 @@
+name: Publish 2.4.1.0-rebuild.2 independent rebuild
+on:
+  push:
+    branches: ["release/2.4.1.0-rebuild.2"]
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'Joan-bbs/Lite-agent' && github.event.created
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.26.10"
+      - run: |
+          go test ./...
+          go build -trimpath -ldflags="-s -w -X github.com/Joan-bbs/lite-agent/update.CurrentVersion=2.4.1.0-rebuild.2+${GITHUB_SHA::7}" -o Lite-agent-linux-amd64 .
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          file=Lite-agent-linux-amd64
+          sha256sum "$file" > SHA256SUMS
+          gh release create 2.4.1.0-rebuild.2 "$file" SHA256SUMS --target "$GITHUB_SHA" --prerelease --latest=false --title "Lite-agent 2.4.1.0-rebuild.2" --notes "独立修复版，基于 2.4.1.0。修复重置时间校验及单一 IP 地址主控的无效跨协议族探测。仅提供 Linux amd64 构建。不包含更高版本的修复。"
